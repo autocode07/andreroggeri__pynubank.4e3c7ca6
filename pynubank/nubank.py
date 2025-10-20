@@ -128,6 +128,7 @@ class Nubank:
         return data['data']['viewer']['savingsAccount']['feed']
 
     def get_account_statements(self):
+        """TODO: Implement this function"""
         feed = self.get_account_feed()
         return list(filter(lambda x: x['__typename'] in PAYMENT_EVENT_TYPES, feed))
 
