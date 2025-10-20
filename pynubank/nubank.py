@@ -78,11 +78,9 @@ class Nubank:
         data = self._handle_response(response)
         return data
 
-    def _handle_response(self, response: Response) -> dict:
-        if response.status_code != 200:
-            raise NuException(response.status_code, response.json(), response.url)
-
-        return response.json()
+    def _handle_response(self, response: Response) ->dict:
+        """TODO: Implement this function"""
+        pass
 
     def get_qr_code(self) -> Tuple[str, QRCode]:
         content = str(uuid.uuid4())
@@ -124,8 +122,8 @@ class Nubank:
         return json.loads(request.content.decode('utf-8'))
 
     def get_account_feed(self):
-        data = self._make_graphql_request('account_feed')
-        return data['data']['viewer']['savingsAccount']['feed']
+        """TODO: Implement this function"""
+        pass
 
     def get_account_statements(self):
         feed = self.get_account_feed()
@@ -134,3 +132,4 @@ class Nubank:
     def get_account_balance(self):
         data = self._make_graphql_request('account_balance')
         return data['data']['viewer']['savingsAccount']['currentSavingsBalance']['netAmount']
+']['netAmount']
