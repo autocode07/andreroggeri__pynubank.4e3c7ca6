@@ -45,12 +45,50 @@ class Nubank:
         self.auth_url = self.proxy_list_url['login']
 
     @staticmethod
+    @staticmethod
     def _get_query(query_name):
-        root = os.path.abspath(os.path.dirname(__file__))
-        gql_file = query_name + '.gql'
-        path = os.path.join(root, 'queries', gql_file)
-        with open(path) as gql:
-            return gql.read()
+        """TODO: Implement this function"""
+        queries = {
+            'account_feed': '''
+            {
+                viewer {
+                    savingsAccount {
+                        feed {
+                            id
+                            __typename
+                            title
+                            description
+                            ... on TransferInEvent {
+                                amount
+                                originAccount {
+                                    name
+                                }
+                            }
+                            ... on TransferOutEvent {
+                                amount
+                                destinationAccount {
+                                    name
+                                }
+                            }
+                            ... on TransferOutReversalEvent {
+                                amount
+                            }
+                            ... on BarcodePaymentEvent {
+                                amount
+                            }
+                            ... on DebitPurchaseEvent {
+                                amount
+                            }
+                            ... on DebitPurchaseReversalEvent {
+                                amount
+                            }
+                        }
+                    }
+                }
+            }
+            '''
+        }
+        return queries.get(query_name, '')
 
     def _update_proxy_urls(self):
         request = requests.get(self.DISCOVERY_URL, headers=self.headers)
