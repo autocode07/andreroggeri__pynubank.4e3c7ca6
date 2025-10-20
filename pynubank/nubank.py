@@ -79,16 +79,12 @@ class Nubank:
         return data
 
     def _handle_response(self, response: Response) -> dict:
-        if response.status_code != 200:
-            raise NuException(response.status_code, response.json(), response.url)
 
         return response.json()
 
-    def get_qr_code(self) -> Tuple[str, QRCode]:
-        content = str(uuid.uuid4())
-        qr = QRCode()
-        qr.add_data(content)
-        return content, qr
+    def get_qr_code(self) ->Tuple[str, QRCode]:
+        """TODO: Implement this function"""
+        pass
 
     def authenticate_with_qr_code(self, cpf: str, password, uuid: str):
         auth_data = self._password_auth(cpf, password)
