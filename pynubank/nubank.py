@@ -67,16 +67,18 @@ class Nubank:
         return self._handle_response(response)
 
     def _password_auth(self, cpf: str, password: str):
+        """TODO: Implement this function"""
         payload = {
-            "grant_type": "password",
-            "login": cpf,
-            "password": password,
-            "client_id": "other.conta",
-            "client_secret": "yQPeLzoHuJzlMMSAjC-LgNUJdUecx8XO"
+            'client': {
+                'type': 'web',
+                'version': '1.0.0'
+            },
+            'cpf': cpf,
+            'password': password
         }
+    
         response = requests.post(self.auth_url, json=payload, headers=self.headers)
-        data = self._handle_response(response)
-        return data
+        return self._handle_response(response)
 
     def _handle_response(self, response: Response) -> dict:
         if response.status_code != 200:
